@@ -1,24 +1,17 @@
 package org.example;
 
 import io.qameta.allure.Description;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-
-import java.util.UUID;
 
 import static org.junit.Assert.assertTrue;
 
 public class LoginTest extends BaseTest {
 
-    private String testEmail;
-    private String testPassword = "123456";
-
     @Before
-    public void createTestUser() throws InterruptedException {
-        registerPage.open();
-        testEmail = UUID.randomUUID().toString() + "@test.com";
-        registerPage.register("Test User", testEmail, testPassword);
-        Thread.sleep(2000);
+    public void createTestUser() {
+        createTestUserViaApi();
     }
 
     @Test
@@ -27,7 +20,7 @@ public class LoginTest extends BaseTest {
         mainPage.open();
         mainPage.clickLoginAccountButton();
 
-        loginPage.login(testEmail, testPassword);
+        loginPage.login(testUser.getEmail(), testUser.getPassword());
         assertTrue("Пользователь должен быть авторизован", loginPage.isUserLoggedIn());
     }
 
@@ -37,7 +30,7 @@ public class LoginTest extends BaseTest {
         mainPage.open();
         mainPage.clickPersonalAccountLink();
 
-        loginPage.login(testEmail, testPassword);
+        loginPage.login(testUser.getEmail(), testUser.getPassword());
         assertTrue("Пользователь должен быть авторизован", loginPage.isUserLoggedIn());
     }
 
@@ -47,7 +40,7 @@ public class LoginTest extends BaseTest {
         registerPage.open();
         registerPage.clickLoginLink();
 
-        loginPage.login(testEmail, testPassword);
+        loginPage.login(testUser.getEmail(), testUser.getPassword());
         assertTrue("Пользователь должен быть авторизован", loginPage.isUserLoggedIn());
     }
 
@@ -57,7 +50,12 @@ public class LoginTest extends BaseTest {
         forgotPasswordPage.open();
         forgotPasswordPage.clickLoginLink();
 
-        loginPage.login(testEmail, testPassword);
+        loginPage.login(testUser.getEmail(), testUser.getPassword());
         assertTrue("Пользователь должен быть авторизован", loginPage.isUserLoggedIn());
+    }
+
+    @After
+    public void cleanUp() {
+        deleteTestUserViaApi();
     }
 }

@@ -1,5 +1,6 @@
 package org.example.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -21,17 +22,20 @@ public class RegisterPage extends BasePage {
         super(driver);
     }
 
+    @Step("Открыть страницу регистрации")
     public void open() {
         driver.get(URL);
         waitForRegisterFormLoading();
     }
 
+    @Step("Ожидать загрузку формы регистрации")
     public void waitForRegisterFormLoading() {
         new WebDriverWait(driver, 10).until(
                 ExpectedConditions.visibilityOfElementLocated(registerFormTitle)
         );
     }
 
+    @Step("Зарегистрировать пользователя с email: {email}")
     public void register(String name, String email, String password) {
         driver.findElement(nameInputBox).sendKeys(name);
         driver.findElement(emailInputBox).sendKeys(email);
@@ -39,16 +43,19 @@ public class RegisterPage extends BasePage {
         driver.findElement(registerButton).click();
     }
 
+    @Step("Кликнуть по ссылке «Войти»")
     public void clickLoginLink() {
         new WebDriverWait(driver, 10).until(
                 ExpectedConditions.elementToBeClickable(loginLink)
         ).click();
     }
 
+    @Step("Проверить отображение ошибки некорректного пароля")
     public boolean isWrongPasswordErrorDisplayed() {
         return driver.findElement(wrongPasswordMessage).isDisplayed();
     }
 
+    @Step("Проверить, что открылась форма входа")
     public boolean isLoginFormOpened() {
         try {
             new WebDriverWait(driver, 10).until(

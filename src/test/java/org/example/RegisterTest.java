@@ -1,6 +1,8 @@
 package org.example;
 
 import io.qameta.allure.Description;
+import io.restassured.response.Response;
+import org.junit.After;
 import org.junit.Test;
 
 import java.util.UUID;
@@ -8,13 +10,16 @@ import java.util.UUID;
 import static org.junit.Assert.assertTrue;
 
 public class RegisterTest extends BaseTest {
+    private String registeredEmail;
+    private String registeredPassword;
 
     @Test
     @Description("Успешная регистрация")
     public void testSuccessfulRegistration() {
         registerPage.open();
-        String randomEmail = UUID.randomUUID().toString() + "@test.com";
-        registerPage.register("Test User", randomEmail, "123456");
+        registeredEmail = UUID.randomUUID().toString() + "@test.com";
+        registeredPassword = "123456";
+        registerPage.register("Test User", registeredEmail, registeredPassword);
 
         assertTrue("Должно было перенаправить на страницу логина",
                 registerPage.isLoginFormOpened());
@@ -28,5 +33,17 @@ public class RegisterTest extends BaseTest {
 
         assertTrue("Должно появиться сообщение 'Некорректный пароль'",
                 registerPage.isWrongPasswordErrorDisplayed());
+    }
+
+    @After
+    public void cleanUpRegisteredUser() {
+        if (registeredEmail != null && registeredPassword != null) {
+            User user = new User(registeredEmail, registeredPassword, "Test User");
+            Response loginResponse = userClient.login(user);
+            String token = loginResponse.jsonPath().getString("accessToken");
+            if (token != null) {
+                userClient.deleteUser(token);
+            }
+        }
     }
 }

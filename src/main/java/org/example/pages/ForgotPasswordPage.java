@@ -1,5 +1,6 @@
 package org.example.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,6 +16,7 @@ public class ForgotPasswordPage extends BasePage {
         super(driver);
     }
 
+    @Step("Открыть страницу восстановления пароля")
     public void open() {
         driver.get(URL);
         new WebDriverWait(driver, 10).until(
@@ -22,6 +24,7 @@ public class ForgotPasswordPage extends BasePage {
         );
     }
 
+    @Step("Кликнуть по ссылке «Войти»")
     public void clickLoginLink() {
         new WebDriverWait(driver, 10).until(
                 ExpectedConditions.elementToBeClickable(loginLink)

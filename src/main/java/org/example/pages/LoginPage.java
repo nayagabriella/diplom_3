@@ -1,5 +1,6 @@
 package org.example.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -18,11 +19,13 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    @Step("Открыть страницу входа")
     public void open() {
         driver.get(URL);
         waitForLoginFormLoading();
     }
 
+    @Step("Ожидать загрузку формы входа")
     public void waitForLoginFormLoading() {
         WebDriverWait wait = new WebDriverWait(driver, 15);
         wait.until(ExpectedConditions.or(
@@ -32,6 +35,7 @@ public class LoginPage extends BasePage {
         wait.until(ExpectedConditions.elementToBeClickable(emailInputBox));
     }
 
+    @Step("Выполнить вход с логином: {email}")
     public void login(String email, String password) {
         waitForLoginFormLoading();
         driver.findElement(emailInputBox).sendKeys(email);
@@ -39,6 +43,7 @@ public class LoginPage extends BasePage {
         driver.findElement(loginButton).click();
     }
 
+    @Step("Проверить, что пользователь авторизован")
     public boolean isUserLoggedIn() {
         try {
             new WebDriverWait(driver, 15).until(
